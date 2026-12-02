@@ -6,119 +6,49 @@
 <title>Type Channel - Cari Channel YouTube</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: #0f0f0f;
-    color: #f1f1f1;
-    min-height: 100vh;
-  }
-  .container { max-width: 1000px; margin: 0 auto; padding: 24px 16px 60px; }
-  header { text-align: center; margin-bottom: 24px; }
-  h1 { margin: 0; font-size: 32px; color: #ff0033; }
-  p.sub { color: #aaa; margin-top: 8px; }
-  .card {
-    background: #181818;
-    border: 1px solid #2a2a2a;
-    border-radius: 16px;
-    padding: 18px;
-    margin-bottom: 18px;
-  }
-  label { display: block; font-size: 13px; color: #bbb; margin-bottom: 6px; }
-  input {
-    width: 100%;
-    padding: 12px 14px;
-    border-radius: 10px;
-    border: 1px solid #333;
-    background: #0f0f0f;
-    color: #fff;
-    font-size: 15px;
-    outline: none;
-  }
-  input:focus { border-color: #ff0033; }
-  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
-  button {
-    padding: 12px 18px;
-    border: none;
-    border-radius: 10px;
-    background: #ff0033;
-    color: #fff;
-    font-weight: 700;
-    cursor: pointer;
-    font-size: 15px;
-  }
-  button:disabled { opacity: .4; cursor: not-allowed; }
-  button.secondary { background: #2a2a2a; }
-  .status { margin-top: 12px; font-size: 14px; color: #bbb; min-height: 20px; }
-  .status.error { color: #ff6b6b; }
-  .tip { font-size: 12px; color: #888; margin-top: 8px; }
-  .results {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-    gap: 14px;
-  }
-  .channel {
-    background: #181818;
-    border: 1px solid #2a2a2a;
-    border-radius: 16px;
-    padding: 16px;
-    display: flex;
-    gap: 14px;
-    align-items: flex-start;
-    transition: .15s;
-  }
-  .channel:hover { border-color: #ff0033; transform: translateY(-2px); }
-  .avatar {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    object-fit: cover;
-    background: #2a2a2a;
-    flex-shrink: 0;
-  }
-  .info { min-width: 0; flex: 1; }
-  .title { font-weight: 800; font-size: 16px; margin: 0 0 4px; word-break: break-word; }
-  .handle { color: #ff4d6d; font-size: 13px; margin-bottom: 6px; word-break: break-all; }
-  .desc {
-    color: #b5b5b5;
-    font-size: 13px;
-    line-height: 1.45;
-    max-height: 58px;
-    overflow: hidden;
-    word-break: break-word;
-  }
-  .meta { margin-top: 8px; font-size: 12px; color: #8f8f8f; }
-  .open-btn {
-    display: inline-block;
-    margin-top: 10px;
-    text-decoration: none;
-    background: #ff0033;
-    color: #fff;
-    padding: 7px 12px;
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-  }
-  .pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
-    margin-top: 22px;
-  }
-  .page-label { color: #bbb; font-size: 14px; }
-  .empty { text-align: center; color: #888; padding: 40px 0; }
-  @media (max-width: 480px) {
-    h1 { font-size: 26px; }
-    button { flex: 1; }
-  }
+  body { margin:0; font-family: system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; background:#0f0f0f; color:#f1f1f1; min-height:100vh; }
+  .container { max-width:1000px; margin:0 auto; padding:24px 16px 60px; }
+  header { text-align:center; margin-bottom:24px; }
+  h1 { margin:0; font-size:32px; color:#ff0033; }
+  p.sub { color:#aaa; margin-top:8px; }
+  .card { background:#181818; border:1px solid #2a2a2a; border-radius:16px; padding:18px; margin-bottom:18px; }
+  label { display:block; font-size:13px; color:#bbb; margin-bottom:6px; }
+  input, select { width:100%; padding:12px 14px; border-radius:10px; border:1px solid #333; background:#0f0f0f; color:#fff; font-size:15px; outline:none; }
+  input:focus, select:focus { border-color:#ff0033; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  button { padding:12px 18px; border:none; border-radius:10px; background:#ff0033; color:#fff; font-weight:700; cursor:pointer; font-size:15px; }
+  button:disabled { opacity:.4; cursor:not-allowed; }
+  button.secondary { background:#2a2a2a; }
+  .status { margin-top:12px; font-size:14px; color:#bbb; min-height:20px; }
+  .status.error { color:#ff6b6b; }
+  .tip { font-size:12px; color:#888; margin-top:8px; }
+  .summary { font-size:13px; color:#bbb; margin:0 0 12px; line-height:1.5; }
+  .results { display:grid; grid-template-columns:repeat(auto-fill,minmax(290px,1fr)); gap:14px; }
+  .channel { background:#181818; border:1px solid #2a2a2a; border-radius:16px; padding:16px; display:flex; gap:14px; align-items:flex-start; transition:.15s; }
+  .channel:hover { border-color:#ff0033; }
+  .channel.done { opacity:.45; }
+  .avatar { width:68px; height:68px; border-radius:50%; object-fit:cover; background:#2a2a2a; flex-shrink:0; }
+  .info { min-width:0; flex:1; }
+  .title { font-weight:800; font-size:16px; margin:0 0 4px; word-break:break-word; }
+  .handle { color:#ff4d6d; font-size:13px; margin-bottom:6px; word-break:break-all; }
+  .desc { color:#b5b5b5; font-size:13px; line-height:1.45; max-height:58px; overflow:hidden; word-break:break-word; }
+  .meta { margin-top:8px; font-size:12px; color:#8f8f8f; }
+  .subs { color:#fff; font-weight:700; }
+  .actions { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-top:10px; }
+  .open-btn { display:inline-block; text-decoration:none; background:#ff0033; color:#fff; padding:7px 12px; border-radius:8px; font-size:13px; font-weight:700; }
+  .check { display:flex; align-items:center; gap:6px; font-size:13px; color:#bbb; margin:0; cursor:pointer; }
+  .check input { width:auto; }
+  .pagination { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:22px; flex-wrap:wrap; }
+  .page-label { color:#bbb; font-size:14px; }
+  .empty { text-align:center; color:#888; padding:40px 0; }
+  @media (max-width:480px) { h1 { font-size:26px; } button { flex:1; } }
 </style>
 </head>
 <body>
 <div class="container">
   <header>
     <h1>Type Channel</h1>
-    <p class="sub">Cari channel YouTube yang lu lupa namanya. Ketik nama atau keyword-nya.</p>
+    <p class="sub">Cari channel YouTube yang lu lupa namanya. Hasil disimpan, urutan tetap.</p>
   </header>
 
   <div class="card">
@@ -132,14 +62,41 @@
     <label for="query" style="margin-top:16px;">Ketik nama channel</label>
     <input id="query" type="text" placeholder="Contoh: Syaqira" autocomplete="off">
 
+    <label for="sortSel" style="margin-top:12px;">Urutan tampilan</label>
+    <select id="sortSel">
+      <option value="original">Urutan asli YouTube (tetap)</option>
+      <option value="subsDesc">Subscriber terbanyak ke tersedikit</option>
+      <option value="subsAsc">Subscriber tersedikit ke terbanyak</option>
+    </select>
+
+    <label for="filterSel" style="margin-top:12px;">Filter subscriber</label>
+    <select id="filterSel">
+      <option value="all">Semua</option>
+      <option value="1-10">1 - 10</option>
+      <option value="11-50">11 - 50</option>
+      <option value="51-999">51 - 999</option>
+      <option value="1000-Infinity">1.000+</option>
+      <option value="10000-Infinity">10.000+</option>
+      <option value="100000-Infinity">100.000+</option>
+      <option value="1000000-Infinity">1.000.000+</option>
+      <option value="custom">Custom (isi sendiri)</option>
+    </select>
+    <div class="row">
+      <input id="minSubs" type="number" min="0" placeholder="Minimal subs (custom)" style="flex:1;min-width:140px;">
+      <input id="maxSubs" type="number" min="0" placeholder="Maksimal subs (custom)" style="flex:1;min-width:140px;">
+    </div>
+
     <div class="row">
       <button id="searchBtn">Cari Channel</button>
+      <button id="moreBtn" class="secondary" disabled>Muat 50 lagi</button>
+      <button id="refreshBtn" class="secondary" disabled>Cari ulang (hapus cache)</button>
     </div>
 
     <div id="status" class="status"></div>
-    <div class="tip">API key hanya disimpan di browser ini (localStorage), tidak dikirim ke GitHub.</div>
+    <div class="tip">API key dan hasil pencarian hanya disimpan di browser ini. Pencarian yang sudah pernah dibuka tidak memakai kuota lagi.</div>
   </div>
 
+  <p id="summary" class="summary"></p>
   <div id="results" class="results"></div>
   <div id="emptyState" class="empty">Belum ada hasil. Ketik nama channel dulu, bro.</div>
 
@@ -153,96 +110,38 @@
 <script>
 const API_BASE = "https://www.googleapis.com/youtube/v3";
 const KEY_STORAGE = "yt_api_key";
+const CACHE_PREFIX = "yt_cache_v2:";
+const DONE_STORAGE = "yt_done_v1";
+const PER_VIEW = 12;
+const BATCH = 50;
+const MAX_BATCH = 10;
 
-const apiKeyInput = document.getElementById("apiKey");
-const queryInput = document.getElementById("query");
-const searchBtn = document.getElementById("searchBtn");
-const saveKeyBtn = document.getElementById("saveKeyBtn");
-const clearKeyBtn = document.getElementById("clearKeyBtn");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-const statusEl = document.getElementById("status");
-const resultsEl = document.getElementById("results");
-const emptyState = document.getElementById("emptyState");
-const pageLabel = document.getElementById("pageLabel");
+const $ = id => document.getElementById(id);
+const apiKeyInput = $("apiKey"), queryInput = $("query"), sortSel = $("sortSel");
+const filterSel = $("filterSel"), minSubs = $("minSubs"), maxSubs = $("maxSubs");
+const searchBtn = $("searchBtn"), moreBtn = $("moreBtn"), refreshBtn = $("refreshBtn");
+const saveKeyBtn = $("saveKeyBtn"), clearKeyBtn = $("clearKeyBtn");
+const prevBtn = $("prevBtn"), nextBtn = $("nextBtn");
+const statusEl = $("status"), resultsEl = $("results"), emptyState = $("emptyState");
+const pageLabel = $("pageLabel"), summaryEl = $("summary");
 
-let pageTokens = [""];
-let pageIndex = 0;
-let nextPageToken = null;
-let activeQuery = "";
+let state = null;
+let viewPage = 0;
+let busy = false;
+let doneSet = new Set(JSON.parse(localStorage.getItem(DONE_STORAGE) || "[]"));
 
-const FALLBACK_AVATAR =
-  "data:image/svg+xml;utf8," +
-  encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><rect width="88" height="88" fill="#2a2a2a"/><text x="44" y="52" font-size="22" text-anchor="middle" fill="#888" font-family="sans-serif">YT</text></svg>'
-  );
+const FALLBACK_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><rect width="88" height="88" fill="#2a2a2a"/><text x="44" y="52" font-size="22" text-anchor="middle" fill="#888" font-family="sans-serif">YT</text></svg>');
 
-function esc(str) {
-  return String(str ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  }[c]));
-}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = n => Number.isFinite(Number(n)) ? new Intl.NumberFormat("id-ID").format(Number(n)) : "-";
+const cacheKey = q => CACHE_PREFIX + q.trim().toLowerCase();
 
-function setStatus(text, isError = false) {
-  statusEl.textContent = text;
-  statusEl.className = isError ? "status error" : "status";
-}
+function setStatus(t, err = false) { statusEl.textContent = t; statusEl.className = err ? "status error" : "status"; }
 
-function formatNumber(n) {
-  const num = Number(n);
-  if (!Number.isFinite(num)) return "-";
-  return new Intl.NumberFormat("id-ID").format(num);
-}
-
-function updatePagination() {
-  prevBtn.disabled = pageIndex === 0;
-  nextBtn.disabled = !nextPageToken;
-  pageLabel.textContent = "Page " + (pageIndex + 1);
-}
-
-function avatarOf(item) {
-  const t = item.snippet?.thumbnails || {};
-  return t.high?.url || t.medium?.url || t.default?.url || FALLBACK_AVATAR;
-}
-
-function render(items) {
-  resultsEl.innerHTML = "";
-  if (!items.length) {
-    emptyState.style.display = "block";
-    emptyState.textContent = "Nggak ada channel yang cocok. Coba keyword lain, bro.";
-    return;
-  }
-  emptyState.style.display = "none";
-
-  items.forEach(item => {
-    const id = typeof item.id === "string" ? item.id : item.id?.channelId;
-    const sn = item.snippet || {};
-    const subs = item.statistics?.hiddenSubscriberCount
-      ? "Subscriber disembunyikan"
-      : item.statistics?.subscriberCount !== undefined
-        ? formatNumber(item.statistics.subscriberCount) + " subscriber"
-        : "";
-    const videos = item.statistics?.videoCount !== undefined
-      ? formatNumber(item.statistics.videoCount) + " video"
-      : "";
-    const meta = [subs, videos].filter(Boolean).join(" • ");
-
-    const card = document.createElement("div");
-    card.className = "channel";
-    card.innerHTML =
-      '<img class="avatar" loading="lazy" referrerpolicy="no-referrer" src="' + esc(avatarOf(item)) + '" alt="' + esc(sn.title) + '">' +
-      '<div class="info">' +
-        '<h3 class="title">' + esc(sn.title || "Channel tanpa nama") + '</h3>' +
-        (sn.customUrl ? '<div class="handle">' + esc(sn.customUrl) + '</div>' : "") +
-        '<div class="desc">' + esc(sn.description || "Tidak ada deskripsi.") + '</div>' +
-        (meta ? '<div class="meta">' + esc(meta) + '</div>' : "") +
-        '<a class="open-btn" target="_blank" rel="noopener" href="https://www.youtube.com/channel/' + encodeURIComponent(id) + '">Buka Channel</a>' +
-      '</div>';
-
-    const img = card.querySelector("img");
-    img.addEventListener("error", () => { img.src = FALLBACK_AVATAR; }, { once: true });
-    resultsEl.appendChild(card);
-  });
+function saveState() {
+  try { localStorage.setItem(cacheKey(state.query), JSON.stringify(state)); }
+  catch (e) { setStatus("Cache browser penuh, hasil tidak tersimpan.", true); }
 }
 
 async function fetchJson(url) {
@@ -252,93 +151,192 @@ async function fetchJson(url) {
   return data;
 }
 
-async function load() {
+async function loadBatch() {
   const apiKey = apiKeyInput.value.trim();
   if (!apiKey) { setStatus("API key belum diisi, bro.", true); return; }
-  if (!activeQuery) { setStatus("Ketik dulu nama channel yang mau dicari.", true); return; }
-
+  if (busy) return;
+  busy = true; updateUI();
   setStatus("Lagi nyari channel...");
-  searchBtn.disabled = prevBtn.disabled = nextBtn.disabled = true;
-
   try {
-    const params = new URLSearchParams({
-      key: apiKey,
-      part: "snippet",
-      type: "channel",
-      q: activeQuery,
-      maxResults: "24"
-    });
-    const token = pageTokens[pageIndex];
-    if (token) params.set("pageToken", token);
-
+    const params = new URLSearchParams({ key: apiKey, part: "snippet", type: "channel", q: state.query, maxResults: String(BATCH) });
+    if (state.nextToken) params.set("pageToken", state.nextToken);
     const search = await fetchJson(API_BASE + "/search?" + params);
-    nextPageToken = search.nextPageToken || null;
 
-    const ids = (search.items || []).map(i => i.id?.channelId).filter(Boolean);
-    if (!ids.length) {
-      render([]);
-      setStatus("Nggak ada channel ditemukan.");
-      return;
+    const ids = (search.items || []).map(i => i.id?.channelId).filter(id => id && !state.ids.includes(id));
+    if (ids.length) {
+      const dp = new URLSearchParams({ key: apiKey, part: "snippet,statistics", id: ids.join(","), maxResults: "50" });
+      const det = await fetchJson(API_BASE + "/channels?" + dp);
+      const map = new Map((det.items || []).map(c => [c.id, c]));
+      ids.forEach(id => {
+        const c = map.get(id);
+        if (!c) return;
+        state.ids.push(id);
+        state.data[id] = {
+          t: c.snippet?.title || "",
+          u: c.snippet?.customUrl || "",
+          d: (c.snippet?.description || "").slice(0, 220),
+          a: c.snippet?.thumbnails?.high?.url || c.snippet?.thumbnails?.medium?.url || c.snippet?.thumbnails?.default?.url || "",
+          s: c.statistics?.hiddenSubscriberCount ? null : (c.statistics?.subscriberCount !== undefined ? Number(c.statistics.subscriberCount) : null),
+          v: c.statistics?.videoCount !== undefined ? Number(c.statistics.videoCount) : null
+        };
+      });
     }
-
-    const detailParams = new URLSearchParams({
-      key: apiKey,
-      part: "snippet,statistics",
-      id: ids.join(","),
-      maxResults: "50"
-    });
-    const details = await fetchJson(API_BASE + "/channels?" + detailParams);
-    const map = new Map((details.items || []).map(c => [c.id, c]));
-    const merged = ids.map(id => map.get(id)).filter(Boolean);
-
-    render(merged);
-    setStatus("Ketemu " + merged.length + " channel di page " + (pageIndex + 1) + ".");
+    state.batches++;
+    state.nextToken = search.nextPageToken || null;
+    saveState();
+    setStatus("Selesai. " + state.ids.length + " channel dimuat.");
   } catch (err) {
-    render([]);
-    nextPageToken = null;
     setStatus(err.message, true);
   } finally {
-    searchBtn.disabled = false;
-    updatePagination();
+    busy = false;
+    render();
   }
 }
 
-function startSearch() {
-  const q = queryInput.value.trim();
-  if (!q) { setStatus("Ketik dulu nama channel yang mau dicari.", true); return; }
-  activeQuery = q;
-  pageTokens = [""];
-  pageIndex = 0;
-  nextPageToken = null;
-  localStorage.setItem(KEY_STORAGE, apiKeyInput.value.trim());
-  load();
+function getRange() {
+  const v = filterSel.value;
+  if (v === "all") return [0, Infinity];
+  if (v === "custom") {
+    const lo = Number(minSubs.value) || 0;
+    const hi = maxSubs.value === "" ? Infinity : Number(maxSubs.value);
+    return [lo, hi];
+  }
+  const [lo, hi] = v.split("-").map(Number);
+  return [lo, hi];
 }
 
-searchBtn.addEventListener("click", startSearch);
-queryInput.addEventListener("keydown", e => { if (e.key === "Enter") startSearch(); });
+function inRange(c) {
+  const [lo, hi] = getRange();
+  if (lo === 0 && hi === Infinity) return true;
+  if (c.s === null) return false;
+  return c.s >= lo && c.s <= hi;
+}
 
-nextBtn.addEventListener("click", () => {
-  if (!nextPageToken) return;
-  pageTokens[pageIndex + 1] = nextPageToken;
-  pageIndex++;
-  load();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+function sortedIds() {
+  const ids = state.ids.filter(id => inRange(state.data[id]));
+  const mode = sortSel.value;
+  if (mode === "original") return ids;
+  const val = id => state.data[id].s;
+  return ids.sort((a, b) => {
+    const A = val(a), B = val(b);
+    if (A === null && B === null) return 0;
+    if (A === null) return 1;
+    if (B === null) return -1;
+    return mode === "subsDesc" ? B - A : A - B;
+  });
+}
 
-prevBtn.addEventListener("click", () => {
-  if (pageIndex === 0) return;
-  pageIndex--;
-  load();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+function totalViewPages() {
+  return state ? Math.max(1, Math.ceil(sortedIds().length / PER_VIEW)) : 1;
+}
+
+function updateUI() {
+  searchBtn.disabled = busy;
+  moreBtn.disabled = busy || !state || !state.nextToken || state.batches >= MAX_BATCH;
+  refreshBtn.disabled = busy || !state;
+  prevBtn.disabled = busy || viewPage === 0;
+  nextBtn.disabled = busy || !state || viewPage >= totalViewPages() - 1;
+  pageLabel.textContent = state ? "Page " + (viewPage + 1) + " dari " + totalViewPages() : "Page -";
+}
+
+function render() {
+  resultsEl.innerHTML = "";
+  if (!state || !state.ids.length) {
+    summaryEl.textContent = "";
+    emptyState.style.display = "block";
+    emptyState.textContent = state ? "Nggak ada channel yang cocok. Coba keyword lain, bro." : "Belum ada hasil. Ketik nama channel dulu, bro.";
+    updateUI();
+    return;
+  }
+
+  const list = sortedIds();
+  const canMore = state.nextToken && state.batches < MAX_BATCH;
+  summaryEl.textContent = "Keyword \"" + state.query + "\": " + state.ids.length + " channel dimuat, " + list.length + " tampil setelah filter (" +
+    state.batches + " dari maks " + MAX_BATCH + " batch). " +
+    (canMore ? "Masih ada hasil lagi, klik Muat 50 lagi." : "Semua hasil yang disediakan YouTube sudah dimuat.");
+
+  if (!list.length) {
+    emptyState.style.display = "block";
+    emptyState.textContent = "Nggak ada channel di rentang subscriber ini. Ganti filter dulu, bro.";
+    updateUI();
+    return;
+  }
+  emptyState.style.display = "none";
+  if (viewPage > totalViewPages() - 1) viewPage = totalViewPages() - 1;
+
+  const slice = list.slice(viewPage * PER_VIEW, (viewPage + 1) * PER_VIEW);
+  slice.forEach(id => {
+    const c = state.data[id];
+    const subs = c.s === null ? "Subscriber disembunyikan" : fmt(c.s) + " subscriber";
+    const vids = c.v === null ? "" : " • " + fmt(c.v) + " video";
+    const card = document.createElement("div");
+    card.className = "channel" + (doneSet.has(id) ? " done" : "");
+    card.innerHTML =
+      '<img class="avatar" loading="lazy" referrerpolicy="no-referrer" src="' + esc(c.a || FALLBACK_AVATAR) + '" alt="' + esc(c.t) + '">' +
+      '<div class="info">' +
+        '<h3 class="title">' + esc(c.t || "Channel tanpa nama") + '</h3>' +
+        (c.u ? '<div class="handle">' + esc(c.u) + '</div>' : "") +
+        '<div class="desc">' + esc(c.d || "Tidak ada deskripsi.") + '</div>' +
+        '<div class="meta"><span class="subs">' + esc(subs) + '</span>' + esc(vids) + '</div>' +
+        '<div class="actions">' +
+          '<a class="open-btn" target="_blank" rel="noopener" href="https://www.youtube.com/channel/' + encodeURIComponent(id) + '">Buka Channel</a>' +
+          '<label class="check"><input type="checkbox"' + (doneSet.has(id) ? " checked" : "") + '> Sudah dicek</label>' +
+        '</div>' +
+      '</div>';
+    const img = card.querySelector("img");
+    img.addEventListener("error", () => { img.src = FALLBACK_AVATAR; }, { once: true });
+    card.querySelector("input").addEventListener("change", e => {
+      e.target.checked ? doneSet.add(id) : doneSet.delete(id);
+      localStorage.setItem(DONE_STORAGE, JSON.stringify([...doneSet]));
+      card.classList.toggle("done", e.target.checked);
+    });
+    resultsEl.appendChild(card);
+  });
+  updateUI();
+}
+
+async function startSearch(force = false) {
+  const q = queryInput.value.trim();
+  if (!q) { setStatus("Ketik dulu nama channel yang mau dicari.", true); return; }
+  if (apiKeyInput.value.trim()) localStorage.setItem(KEY_STORAGE, apiKeyInput.value.trim());
+  viewPage = 0;
+
+  if (force) localStorage.removeItem(cacheKey(q));
+  const cached = localStorage.getItem(cacheKey(q));
+  if (cached) {
+    try {
+      state = JSON.parse(cached);
+      setStatus("Dimuat dari cache, tidak memakai kuota. Urutan sama seperti sebelumnya.");
+      render();
+      return;
+    } catch (e) { localStorage.removeItem(cacheKey(q)); }
+  }
+  state = { query: q, ids: [], data: {}, nextToken: null, batches: 0 };
+  await loadBatch();
+}
+
+searchBtn.addEventListener("click", () => startSearch(false));
+refreshBtn.addEventListener("click", () => {
+  if (state && confirm("Hapus cache dan cari ulang? Urutan bisa berubah dan kuota terpakai.")) {
+    queryInput.value = state.query;
+    startSearch(true);
+  }
 });
+queryInput.addEventListener("keydown", e => { if (e.key === "Enter") startSearch(false); });
+moreBtn.addEventListener("click", loadBatch);
+sortSel.addEventListener("change", () => { viewPage = 0; render(); });
+[filterSel, minSubs, maxSubs].forEach(el =>
+  el.addEventListener("input", () => { viewPage = 0; render(); })
+);
+prevBtn.addEventListener("click", () => { if (viewPage > 0) { viewPage--; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
+nextBtn.addEventListener("click", () => { if (viewPage < totalViewPages() - 1) { viewPage++; render(); window.scrollTo({ top: 0, behavior: "smooth" }); } });
 
 saveKeyBtn.addEventListener("click", () => {
-  const key = apiKeyInput.value.trim();
-  if (!key) { setStatus("Isi API key dulu, bro.", true); return; }
-  localStorage.setItem(KEY_STORAGE, key);
+  const k = apiKeyInput.value.trim();
+  if (!k) { setStatus("Isi API key dulu, bro.", true); return; }
+  localStorage.setItem(KEY_STORAGE, k);
   setStatus("API key disimpan di browser ini.");
 });
-
 clearKeyBtn.addEventListener("click", () => {
   localStorage.removeItem(KEY_STORAGE);
   apiKeyInput.value = "";
@@ -348,8 +346,8 @@ clearKeyBtn.addEventListener("click", () => {
 (function init() {
   const saved = localStorage.getItem(KEY_STORAGE);
   if (saved) apiKeyInput.value = saved;
-  updatePagination();
+  updateUI();
 })();
 </script>
 </body>
-</html>
+ </html>
